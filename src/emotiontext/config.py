@@ -24,14 +24,20 @@ EMOTION_MAPPING = {0: "sadness",
 
 PROCESSED_DIR = Path('../data/processed/')
 RAW_DIR = Path('../data/raw/')
-files_names = ['train.csv', 'val.csv', 'test.csv']
+FILE_NAMES = ['train.csv', 'val.csv', 'test.csv']
+MAX_LENGTH = 41
+FEATURED_DIR = Path('../data/featured/')
+MODELS_DIR = Path('../models/')
+RANDOM_SEED = 42
+BATCH_SIZE = 64
+EPOCHS = 20
 
 
 def load_datasets():
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-    if all((RAW_DIR / file).exists() for file in files_names):
+    if all((RAW_DIR / file).exists() for file in FILE_NAMES):
 
         train_df = pd.read_csv(RAW_DIR / 'train.csv')
         val_df = pd.read_csv(RAW_DIR / 'val.csv')
@@ -58,7 +64,7 @@ def load_datasets():
 
 def load_clean_datasets():
 
-    if all((PROCESSED_DIR / file).exists() for file in files_names):
+    if all((PROCESSED_DIR / file).exists() for file in FILE_NAMES):
 
         train_df = pd.read_csv(PROCESSED_DIR / 'train.csv')
         val_df = pd.read_csv(PROCESSED_DIR / 'val.csv')

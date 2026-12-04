@@ -3,6 +3,8 @@ from tensorflow.keras.preprocessing.sequence import pad_sequences
 from tensorflow.keras.utils import to_categorical
 from sklearn.utils.class_weight import compute_class_weight
 import numpy as np
+import joblib
+
 
 def create_tokenizer(train_texts, num_words=10000):
     tokenizer = Tokenizer(num_words=num_words, 
@@ -67,9 +69,21 @@ def save_preprocessed_data(train_padded,
                            train_labels, 
                            val_labels, 
                            test_labels,
-                           featured_dir ):
+                           tokenizer,
+                           max_length,
+                           class_weights,
+                           featured_dir,
+                           save_model_dir ):
+    
     featured_dir.mkdir(parents=True, exist_ok=True)
+    save_model_dir.mkdir(parents=True, exist_ok=True)
 
+    # Save preprocessing artifacts
+    artifacts = {
+        'tokenizer': tokenizer,
+        'max_length': max_length,
+        'class_weights': class_weights
+    }
     # Save sequences
     np.save(featured_dir / 'train_sequences.npy', train_padded)
     np.save(featured_dir / 'val_sequences.npy', val_padded)
@@ -79,3 +93,5 @@ def save_preprocessed_data(train_padded,
     np.save(featured_dir / 'train_labels.npy', train_labels)
     np.save(featured_dir / 'val_labels.npy', val_labels)
     np.save(featured_dir / 'test_labels.npy', test_labels)
+
+    joblib.dump(artifacts, save_model_dir / 'tokenizer_artifacts.joblib')
