@@ -42,7 +42,7 @@ def target_emotion(df, emotion):
 def plot_wordclouds(df):
 
     for emotion in df['emotion'].unique():
-        target_emotion(emotion)
+        target_emotion(df, emotion)
 
 
 def top_words(df, emotion, n=10):
